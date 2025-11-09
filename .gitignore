@@ -1,0 +1,138 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+venv/
+.venv/
+ENV/
+env/
+env.bak/
+venv.bak/
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.pnpm-debug.log*
+.npm
+.eslintcache
+.node_repl_history
+*.tgz
+.yarn-integrity
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# VM Images and artifacts
+*.qcow2
+*.img
+*.iso
+*.vmdk
+*.vdi
+vm/images/*.qcow2
+vm/images/*.img
+vm/packer_cache/
+vm/output-*/
+
+# SSH Keys (keep .example files)
+*.pem
+*.key
+!*.key.example
+id_rsa
+id_ed25519
+authorized_keys
+vm/keys/*
+!vm/keys/.gitkeep
+
+# Environment and secrets
+.env
+.env.local
+.env.*.local
+*.secret
+secrets/
+past.config.yaml
+!past.config.example.yaml
+
+# Logs
+*.log
+logs/
+*.log.*
+audit/
+results/
+
+# Test coverage
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+cover/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# pyenv
+.python-version
+
+# Docker
+.docker/
+
+# OS
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.swp
+.cache/
+
+# QEMU/KVM runtime
+*.pid
+*.sock
+*.monitor
+qemu-*.log
+
+# Policy files (allow example)
+policy/allowed_targets.txt
+!policy/allowed_targets.example.txt
+
+# Build artifacts
+*.deb
+*.rpm

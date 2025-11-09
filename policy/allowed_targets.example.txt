@@ -1,0 +1,11 @@
+# Allowed Targets for PAST-redbox
+# Add authorized targets here (one per line)
+# Supports: IP addresses, CIDR ranges, hostnames, wildcard patterns
+
+# Example entries (REMOVE THESE AND ADD YOUR AUTHORIZED TARGETS):
+# 192.168.1.100
+# 10.0.0.0/24
+# testserver.local
+# *.example.com
+
+# IMPORTANT: Only add systems you own or have explicit written permission to test

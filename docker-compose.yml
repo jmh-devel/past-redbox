@@ -1,0 +1,89 @@
+version: '3.8'
+
+services:
+  controller:
+    build:
+      context: ./controller
+      dockerfile: Dockerfile
+    container_name: past-controller
+    ports:
+      - "8000:8000"
+    volumes:
+      # Configuration
+      - ./past.config.yaml:/app/past.config.yaml:ro
+      - ./policy:/app/policy:ro
+      
+      # VM images (read-only for controller)
+      - ./vm/images:/vm/images:ro
+      - ./vm/keys:/vm/keys:ro
+      
+      # Logs and results
+      - ./logs:/app/logs
+      - ./results:/app/results
+      
+      # QEMU/KVM access (for VM management)
+      - /var/run/libvirt:/var/run/libvirt:ro
+      
+    environment:
+      - PAST_CONFIG_PATH=/app/past.config.yaml
+      - PAST_LLM_API_KEY=${PAST_LLM_API_KEY:-}
+      - PAST_API_KEY=${PAST_API_KEY:-}
+      - PYTHONUNBUFFERED=1
+    
+    # Enable privileged mode for QEMU/KVM access
+    # Only if running QEMU directly in container
+    # privileged: true
+    
+    # Alternatively, add specific devices
+    devices:
+      - /dev/kvm:/dev/kvm
+      - /dev/net/tun:/dev/net/tun
+    
+    cap_add:
+      - NET_ADMIN
+    
+    networks:
+      - past-network
+    
+    restart: unless-stopped
+    
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  web-ui:
+    build:
+      context: ./web-ui
+      dockerfile: Dockerfile
+    container_name: past-web-ui
+    ports:
+      - "3000:3000"
+    environment:
+      - VITE_API_BASE_URL=http://localhost:8000
+      - NODE_ENV=production
+    depends_on:
+      - controller
+    networks:
+      - past-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+
+networks:
+  past-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.28.0.0/16
+
+volumes:
+  vm-images:
+  logs-data:
+  results-data:

@@ -1,0 +1,2 @@
+# SSH keys are generated, not stored in git
+# Use scripts/gen-ssh-keys.sh to create keys

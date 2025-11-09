@@ -1,0 +1,19 @@
+[Unit]
+Description=PAST Security Testing Agent
+After=network.target
+
+[Service]
+Type=simple
+User=kali
+WorkingDirectory=/opt/past-agent
+ExecStart=/usr/bin/python3 -m agent.server
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+Environment="PAST_LLM_PROVIDER=openai"
+Environment="PAST_LLM_BASE_URL=https://api.openai.com/v1"
+Environment="PAST_LLM_MODEL=gpt-4o-mini"
+
+[Install]
+WantedBy=multi-user.target

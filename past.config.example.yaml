@@ -1,0 +1,192 @@
+# PAST-redbox Configuration
+# Copy this file to past.config.yaml and customize for your environment
+
+# QEMU/KVM Virtual Machine Settings
+qemu:
+  # Path to the Kali VM image (built with make build-vm)
+  image_path: ./vm/images/past-kali.qcow2
+  
+  # VM Resources
+  memory: 4096  # MB
+  cpus: 4
+  
+  # Network settings
+  ssh_forward_port_start: 23000  # VMs will use ports 23000, 23001, 23002, etc.
+  
+  # Enable KVM acceleration (requires /dev/kvm access)
+  enable_kvm: true
+  
+  # QEMU binary path (auto-detected if not specified)
+  qemu_binary: /usr/bin/qemu-system-x86_64
+  
+  # Maximum number of concurrent VM instances
+  max_instances: 5
+
+# In-VM Agent Settings
+agent:
+  # SSH credentials for agent communication
+  ssh_user: kali
+  ssh_key_path: ./vm/keys/past_kali
+  
+  # Agent communication method: 'ssh' or 'http'
+  # ssh: Execute agent via SSH commands (more isolated)
+  # http: Agent runs HTTP server on VM (faster, requires port forward)
+  communication_method: ssh
+  
+  # If using HTTP, agent will bind to this port inside VM
+  http_port: 8080
+  
+  # Task timeout in seconds (max time for any single task)
+  task_timeout: 3600  # 1 hour
+  
+  # Result storage
+  results_path: ./results
+
+# LLM Integration for AI-Powered Planning
+llm:
+  # Provider: 'openai', 'anthropic', 'local', or 'none'
+  # 'none' disables AI planning features
+  provider: openai
+  
+  # API base URL (for OpenAI-compatible endpoints)
+  base_url: https://api.openai.com/v1
+  
+  # Model to use
+  model: gpt-4o-mini
+  
+  # API key via environment variable (NEVER commit actual keys)
+  api_key_env: PAST_LLM_API_KEY
+  
+  # Temperature for generation (0.0-1.0, lower = more deterministic)
+  temperature: 0.3
+  
+  # Maximum tokens for planning output
+  max_tokens: 2000
+  
+  # Enable/disable AI planning
+  enabled: true
+  
+  # System prompt additions (appended to base prompt)
+  additional_constraints: |
+    - Only suggest read-only reconnaissance tools for initial discovery
+    - Always validate targets are in authorized list before planning
+    - Prioritize stealthy, non-intrusive techniques
+    - Never suggest persistent access or data exfiltration
+
+# Policy & Security Settings
+policy:
+  # Path to allowed targets file (one target per line: IPs, hostnames, CIDR ranges)
+  allowed_targets_file: ./policy/allowed_targets.txt
+  
+  # Block scanning of private IP ranges (RFC 1918)
+  # Set to false if testing internal networks
+  block_private_ranges: false
+  
+  # Block scanning of localhost/loopback
+  block_localhost: true
+  
+  # Require explicit confirmation for destructive tools (sqlmap, metasploit exploits)
+  require_confirmation_for_exploits: true
+  
+  # Maximum concurrent tasks per VM
+  max_concurrent_tasks: 3
+  
+  # Rate limiting: max tasks per minute per user
+  rate_limit_per_minute: 10
+
+# Audit & Logging
+audit:
+  # Enable audit logging
+  enabled: true
+  
+  # Audit log path
+  log_path: ./logs/audit.jsonl
+  
+  # Log retention in days
+  retention_days: 90
+  
+  # Log level: DEBUG, INFO, WARNING, ERROR
+  log_level: INFO
+  
+  # Include full command outputs in audit logs (can be large)
+  log_full_outputs: false
+  
+  # Alert on policy violations
+  alert_on_violations: true
+
+# Controller API Settings
+controller:
+  # API server host and port
+  host: 0.0.0.0
+  port: 8000
+  
+  # Enable API authentication (recommended for production)
+  # Supports: 'none', 'bearer', 'apikey'
+  auth_mode: none
+  
+  # API key for authentication (if auth_mode is 'apikey')
+  # Read from environment variable
+  api_key_env: PAST_API_KEY
+  
+  # CORS settings for web UI
+  cors_origins:
+    - http://localhost:3000
+    - http://localhost:5173
+  
+  # Worker threads for async task processing
+  worker_threads: 4
+
+# Web UI Settings
+web_ui:
+  # Web UI URL (for CORS and callbacks)
+  url: http://localhost:3000
+  
+  # Enable development mode features
+  dev_mode: true
+
+# Tool Configuration
+# Default settings for security tools (can be overridden per-task)
+tools:
+  nmap:
+    default_flags: -sV -sC --version-light
+    max_ports: 65535
+    timeout: 300
+  
+  nuclei:
+    templates_path: /usr/share/nuclei-templates
+    rate_limit: 150
+    timeout: 300
+  
+  ffuf:
+    default_wordlist: /usr/share/seclists/Discovery/Web-Content/common.txt
+    max_time: 600
+    rate_limit: 100
+  
+  metasploit:
+    # Require explicit approval for exploit modules
+    require_approval: true
+    
+    # Only allow auxiliary (scanner) modules by default
+    allowed_module_types:
+      - auxiliary
+      # - exploit  # Uncomment to enable exploit modules
+
+# Notifications (optional)
+notifications:
+  enabled: false
+  
+  # Slack webhook for alerts
+  slack:
+    enabled: false
+    webhook_url_env: PAST_SLACK_WEBHOOK
+    
+  # Email notifications
+  email:
+    enabled: false
+    smtp_host: smtp.gmail.com
+    smtp_port: 587
+    smtp_user_env: PAST_SMTP_USER
+    smtp_pass_env: PAST_SMTP_PASS
+    from_address: past-redbox@example.com
+    to_addresses:
+      - security-team@example.com
