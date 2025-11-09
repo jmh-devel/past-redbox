@@ -4,6 +4,8 @@
 
 AI-assisted Kali-based penetration & security testing lab for authorized environments.
 
+> **📌 Note**: This is the **main** branch with curated, production-ready tools. For the fully-armed variant with every Kali tool and automated CVE data ingestion, see the **[zero-day branch](../../tree/zero-day)** ([README-ZERO-DAY.md](README-ZERO-DAY.md)).
+
 ---
 
 ## ⚠️ LAWFUL USE ONLY
@@ -19,6 +21,19 @@ By using this software, you agree to conduct only lawful, ethical security testi
 
 ---
 
+## 🌿 Branch Overview
+
+| Branch | Tool Count | CVE Sync | Use Case | Build Time |
+|--------|-----------|----------|----------|------------|
+| **[main](../../tree/main)** | ~50 curated | No | Production pentesting | 15-30 min |
+| **[zero-day](../../tree/zero-day)** | 600+ (everything) | Daily auto-sync | Zero-day research | 45-90 min |
+
+Choose the branch that fits your needs:
+- **main**: Focused, fast builds for routine penetration testing
+- **zero-day**: Complete arsenal with automated vulnerability intelligence
+
+---
+
 ## Features
 
 - **QEMU/KVM-Managed Kali Images**: Reproducible, isolated Kali Linux VMs with pre-installed security tools
@@ -29,7 +44,7 @@ By using this software, you agree to conduct only lawful, ethical security testi
 - **Web Dashboard**: Real-time monitoring, task submission, and results viewing
 - **Policy Enforcement**: Target allowlists, network range restrictions, and guardrails
 
-### Pre-Installed Tools
+### Pre-Installed Tools (Main Branch)
 
 The VM image includes:
 - **Discovery & Enumeration**: nmap, masscan, nikto, nuclei, ffuf
@@ -38,6 +53,8 @@ The VM image includes:
 - **Network Analysis**: tcpdump, wireshark-cli
 - **Wordlists**: SecLists and common dictionaries
 - **Development**: Python 3, git, common libraries
+
+For the complete tool list, see **[zero-day branch](../../tree/zero-day)**.
 
 ---
 
